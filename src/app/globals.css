@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pitch-950: #020602;
+  --color-pitch-900: #04140a;
+  --color-pitch-850: #061b0e;
+  --color-pitch-800: #072412;
+  --color-pitch-700: #0a331b;
+  --color-pitch-600: #0f4526;
+  --color-radar-50: #f0fdf4;
+  --color-radar-100: #dcfce7;
+  --color-radar-200: #bbf7d0;
+  --color-radar-300: #86efac;
+  --color-radar-400: #4ade80;
+  --color-radar-500: #22c55e;
+  --color-radar-600: #16a34a;
+  --color-radar-700: #15803d;
+  --animate-sweep: sweep 5s linear infinite;
+  --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
+  --animate-blink: blink 1.2s steps(2, start) infinite;
+  --font-radar: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+@keyframes sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+html {
+  background-color: #020602;
+}
+
+body {
+  background-color: #020602;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 197, 94, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 50% 110%, rgba(21, 128, 61, 0.1), transparent);
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(34, 197, 94, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #04140a;
+}
+::-webkit-scrollbar-thumb {
+  background: #0f4526;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #16a34a;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.glow-strong {
+  filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.85));
+}
+
+.card {
+  background: linear-gradient(160deg, rgba(10, 51, 27, 0.55), rgba(4, 20, 10, 0.85));
+  border: 1px solid rgba(34, 197, 94, 0.18);
+  border-radius: 1rem;
+}
+
+.scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(74, 222, 128, 0.04) 0px,
+    rgba(74, 222, 128, 0.04) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
